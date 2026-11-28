@@ -2,7 +2,7 @@
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { findMunicipalities, findNeighborhoods, findStates, findZipCode } from './services/sepomex'
 
-const API_BASE = '/api'
+const API_BASE = import.meta.env.VITE_API_URL || '/api'
 const token = ref(localStorage.getItem('auth_token') || '')
 const user = ref(null)
 const mode = ref('login')
@@ -49,7 +49,7 @@ const addressNotice = ref('')
 const tallerPhotoInput = ref(null)
 const tallerPhotoPreview = ref('')
 const roleDraft = reactive({ name: '', description: '', permissions: 'ORDERS_READ, ORDERS_WRITE' })
-const loginForm = reactive({ email: 'admin@taller.local', password: 'Admin123!Seguro' })
+const loginForm = reactive({ email: '', password: '' })
 const registerForm = reactive({ fullName: '', email: '', password: '' })
 const forgotForm = reactive({ email: '' })
 const resetForm = reactive({ token: '', newPassword: '' })

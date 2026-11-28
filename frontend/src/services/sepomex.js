@@ -1,5 +1,4 @@
-const fallbackUrl = 'https://sepomex.kurenn.dev'
-const baseUrl = (import.meta.env.VITE_SEPOMEX_API_URL || 'http://localhost:3005').replace(/\/$/, '')
+const baseUrl = import.meta.env.VITE_SEPOMEX_API_URL?.replace(/\/$/, '')
 
 async function fetchFrom(url, path) {
   const response = await fetch(`${url}${path}`)
@@ -8,12 +7,8 @@ async function fetchFrom(url, path) {
 }
 
 async function request(path) {
-  try {
-    return await fetchFrom(baseUrl, path)
-  } catch (error) {
-    if (baseUrl === fallbackUrl) throw error
-    return fetchFrom(fallbackUrl, path)
-  }
+  if (!baseUrl) throw new Error('El catalogo de direcciones no esta configurado.')
+  return fetchFrom(baseUrl, path)
 }
 
 export async function findZipCode(zipCode) {
